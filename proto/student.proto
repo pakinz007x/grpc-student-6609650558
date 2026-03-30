@@ -1,0 +1,28 @@
+syntax = "proto3";
+
+package studentpb;
+
+option go_package = "grpc-student/studentpb";
+
+service StudentService {
+  rpc GetStudent (StudentRequest) returns (StudentResponse);
+  rpc ListStudents (Empty) returns (StudentListResponse); // 
+}
+
+message Empty {}
+
+message StudentRequest {
+  int32 id = 1;
+}
+
+message StudentResponse {
+  int32 id = 1;
+  string name = 2;
+  string major = 3;
+  string email = 4;
+  string Phone = 5; // 
+}
+
+message StudentListResponse {
+  repeated StudentResponse student = 1;
+}
